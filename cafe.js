@@ -1,9 +1,5 @@
 // -- JAVASCRIPT CAFE! -- //
 
-function display(element,thing){
-    document.getElementById(element).innerHTML = thing;
-}
-
 let initialstock = 20
 
 let cash = 0
@@ -12,10 +8,6 @@ let cash = 0
 let minOrderSize = 1
 let maxOrderSize = 5
 
-
-function refreshcash() {
-    display('cash','Cash: ' + cash)
-}
 
 let products = {
 
@@ -56,6 +48,22 @@ let products = {
 
 }
 
+//utilitys
+function display(element,thing){
+    document.getElementById(element).innerHTML = thing;
+}
+
+function refreshcash() {
+    display('cash','Cash: ' + cash)
+}
+
+function randomIntFromInterval(min, max) { // min and max included 
+  return Math.floor(Math.random() * (max - min + 1) + min);
+}
+
+//const rndInt = randomIntFromInterval(1, 6);
+//console.log(rndInt);
+
 function checkstock() {
     for (i of Object.keys(products)){
         if ( products[i].stock == 0){
@@ -91,11 +99,6 @@ function refresh_all() {
 refreshproductsstock()
 refresh_all()
 
-//Object.keys(products).length
-//display("whiteCoffee","White Coffee: " + products.whiteCoffee.stock)
-//display("blackCoffee","Black Coffee: " + products.blackCoffee.stock)
-
-
 // -- customers -- //
 
 let order_history = []
@@ -112,7 +115,6 @@ function generateCustomerOrder() {
         let productIndex = randomIntFromInterval(0,productNames.length - 1)
         let productName = productNames[productIndex]
         temp_order.push(productName)
-        //console.log(productName)
     }
     customer.order = temp_order
     displayCustomerOrder()
@@ -122,92 +124,77 @@ function displayCustomerOrder() {
  display('customerOrder','Customer order: ' + customer.order)
 }
 
-
 document.getElementById('customerButton').onclick = generateCustomerOrder
 
+//const rndInt = randomIntFromInterval(1, 6);
+//console.log(rndInt);
+
 function fillorder() {
+    let rndInt1 = randomIntFromInterval(1, 20);
     let saletotal = 0
-
-    for (let i = 0; i < customer.order.length; i++) {
-        let productName = customer.order[i]
-        if ( products[productName].stock > 0){
-            products[productName].stock--
-            saletotal += products[productName].price
-        }else{
-            notification('Out of stock ' + productName,'','yes')
-        }
+    if (rndInt1 == 2){
+      notification('Bad review recieved ','','yes')
+    }else{
+      
+      for (let i = 0; i < customer.order.length; i++) {
+          let productName = customer.order[i]
+          if ( products[productName].stock > 0){
+              products[productName].stock--
+              saletotal += products[productName].price
+          }else{
+              notification('Payment reduced ' + productName + ' missing','','yes')
+              break
+          }
+      }
     }
-
     cash += saletotal
     order_history.push(customer.order)
-
-
     customer.order = []
     refresh_all()
     displayCustomerOrder()
 }
 
-
-
 document.getElementById('fillorder').onclick = fillorder
-
-
-
-
-function randomIntFromInterval(min, max) { // min and max included 
-  return Math.floor(Math.random() * (max - min + 1) + min);
-}
-
-//const rndInt = randomIntFromInterval(1, 6);
-//console.log(rndInt);
-
-
-
-
 
 const buttons = document.querySelectorAll('button');
 
 temp_index = 0
 
 for(const [index, value] of Object.entries(products)) {
-  //console.log(index);
   buttons[temp_index].onclick = function() {
-    //console.log('This button is index: ' + index); // Correctly logs the specific index
-    //console.log(products[index].stock)
-
     if (products[index].restock_price <= cash){
       products[index].stock += 1
       cash -= products[index].restock_price
     } else {
       notification('Not enough moneys','','yes')
     }
-    
     refresh_all()
-
   }
-
   temp_index += 1
 }
 
 
+let his_temp = 0
 
+function history_change() {
+  if (his_temp == 0) {
+    document.getElementById('showhistory').innerHTML = JSON.stringify(order_history);
+    his_temp += 1
+  } else {
+    document.getElementById('showhistory').innerHTML = '';
+    his_temp = 0
+  }
+}
 
-
-
-
+document.getElementById('history').onclick = history_change
 
 
 
 
 /*
-
 I want a feature where customers have a random amount of money, and their order is rejected if they don't have enough for the total price of the products they want to order.
 
 I want a feature where if customers order eggs, they have to specify how they want them cooked: scrambled, fried, poached, etc- and then they must be given the correct kind of eggs.
-
-I want a feature where if you are out of one item in the customers order, they leave without paying!
-
-I want a system where there is a small chance that customers will request a refund for their order, and a passive aggressive alert pops up about the quality of your products.
 
 I want ambient busy cafe background sounds to play while you're on the webpage
 */
