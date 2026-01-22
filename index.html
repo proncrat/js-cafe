@@ -7,11 +7,46 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code&display=swap" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js" integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao=" crossorigin="anonymous"></script>
     <link href="main.css" rel="stylesheet" type="text/css" />
     </head>
   <body>
+    <div id="notification_div" class="hide prevent-select">
+      <p id="notification_text" style="padding: 15px; line-height: normal; "></p>
+      <span id="notification_loader" class="loader" style="display: none;"></span>
+    </div>
+
+
+
     <h1>JavaScript Café</h1>
-    <div class="container"></div>
+    <div class="container">
+      <div class="flex">
+        <p id="whiteCoffee" ></p>
+        <button class="button" id="restock1" >restock</button>
+      </div>
+      <div class="flex">
+        <p id="blackCoffee" ></p>
+        <button class="button" id="restock2" >restock</button>
+      </div>
+      <div class="flex">
+        <p id="sandwich" ></p>
+        <button class="button" id="restock3" >restock</button>
+      </div>
+      <div class="flex">
+        <p id="muffin" ></p>
+        <button class="button" id="restock4" >restock</button>
+      </div>
+      <div class="flex">
+        <p id="eggs" ></p>
+        <button class="button" id="restock5" >restock</button>
+      </div>
+      <hr>
+      <p id="cash" ></p>
+      <hr>
+      <p id="customerOrder" ></p>
+      <button class="button" id="customerButton" >new customer</button>
+      <button class="button" id="fillorder" >Serve customer</button>
+    </div>
     <script src="cafe.js"></script>
   </body>
 </html>
